@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Алина Нагаштай — фаундер Hooked AI">
+<title>Алина Нагаштай — Hooked AI</title>
+<style>
+  :root{
+    --bg:#f5f2ee; --line:rgba(18,14,12,.06);
+    --text:#14110f; --dim:#5f5852; --dimmer:#8a837c;
+    --red:#e8002d; --green:#12a150;
+    --chip:rgba(18,14,12,.04); --chip-line:rgba(18,14,12,.12);
+    --hair:rgba(18,14,12,.14);
+  }
+  *{box-sizing:border-box}
+  ::selection{ background:var(--red); color:#fff; }
+  html,body{margin:0}
+  body{
+    min-height:100dvh; color:var(--text);
+    background:
+      linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0/25% 100%,
+      radial-gradient(120% 80% at 72% -10%, #fdecef, var(--bg) 58%);
+    background-attachment: fixed;
+    font-family:ui-monospace,"SF Mono","JetBrains Mono","Cascadia Code",Menlo,monospace;
+    -webkit-font-smoothing:antialiased;
+    display:flex; justify-content:center; padding:26px 22px 48px;
+  }
+  .wrap{ width:100%; max-width:660px; }
+
+  /* top bar */
+  .top{ display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:min(13vh,120px); }
+  .logo{ width:38px; height:38px; border-radius:11px; display:block; box-shadow:0 4px 14px rgba(40,10,15,.18); }
+  .nav{ display:flex; gap:20px; }
+  .nav a{ font-size:12.5px; color:var(--dim); text-decoration:none; letter-spacing:.02em; transition:color .15s; }
+  .nav a:hover{ color:var(--text); }
+  .nav a:focus-visible{ outline:none; color:var(--red); }
+
+  /* hero */
+  .hi{ font-size:13px; color:var(--dim); letter-spacing:.04em; margin:0 0 14px; }
+  h1{
+    margin:0; font-weight:700; text-transform:uppercase; letter-spacing:-.045em; line-height:.92;
+    font-size:clamp(38px,10vw,72px);
+  }
+  .cursor{ color:var(--red); font-weight:400; animation:blink 1.1s steps(1) infinite; }
+  @keyframes blink{ 50%{opacity:0} }
+
+  .bio{ margin:24px 0 0; max-width:52ch; font-size:14.5px; line-height:1.6; color:var(--text); }
+  .bio b{ color:var(--red); font-weight:600; white-space:nowrap; }
+  .bio .d{ color:var(--dim); }
+
+  .status{
+    display:inline-flex; align-items:center; gap:9px; margin-top:26px;
+    padding:9px 15px 9px 13px; border:1px solid var(--chip-line); border-radius:100px;
+    font-size:12.5px; color:var(--text); background:var(--chip);
+  }
+  .status .led{ width:8px; height:8px; border-radius:50%; background:var(--green); box-shadow:0 0 10px var(--green); }
+
+  /* section */
+  .sec{ margin-top:min(11vh,84px); }
+  .sec-h{ font-size:11.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--dimmer); margin:0 0 4px; }
+  .list{ border-top:1px solid var(--hair); }
+  .item{
+    display:flex; align-items:center; gap:16px; padding:20px 2px;
+    border-bottom:1px solid var(--hair); text-decoration:none; color:var(--text);
+    transition:padding-left .18s ease, background .18s ease;
+  }
+  .item:hover{ padding-left:14px; }
+  .item:focus-visible{ outline:none; background:rgba(18,14,12,.04); padding-left:14px; }
+  .item .main{ min-width:0; }
+  .item .name{ font-size:21px; font-weight:700; letter-spacing:-.01em; }
+  .item .name em{ font-style:normal; color:var(--red); }
+  .item .sub{ font-size:13.5px; color:var(--dim); margin-top:3px; }
+  .item .tags{ margin-left:auto; display:flex; gap:6px; align-items:center; flex:0 0 auto; }
+  .tag{ font-size:11px; color:var(--dim); background:var(--chip); border:1px solid var(--chip-line); padding:4px 8px; border-radius:6px; white-space:nowrap; }
+  .tag.live{ color:var(--green); border-color:rgba(18,161,80,.35); }
+  .item .arw{ color:var(--dimmer); flex:0 0 auto; font-size:16px; transition:transform .18s ease, color .18s ease; }
+  .item:hover .arw{ transform:translate(3px,-3px); color:var(--red); }
+  .try-btn{ margin-left:auto; flex:0 0 auto; background:var(--red); color:#fff; font-size:13.5px; font-weight:600;
+    padding:10px 18px; border-radius:100px; white-space:nowrap; box-shadow:0 6px 18px -6px var(--red);
+    transition:filter .18s ease, transform .18s ease; }
+  .item:hover .try-btn{ filter:brightness(1.07); transform:translateX(2px); }
+
+  footer{ margin-top:52px; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    font-size:11.5px; color:var(--dimmer); letter-spacing:.02em; }
+  footer a{ color:var(--red); text-decoration:none; }
+
+  @media (max-width:480px){
+    .top{ margin-bottom:64px; }
+    .item .sub{ display:none; }
+  }
+  @media (prefers-reduced-motion:reduce){ .cursor{ animation:none } .item,.item .arw{ transition:none } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <img class="logo" src="data:image/jpeg;base64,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" alt="Hooked AI" />
+    <nav class="nav" aria-label="Ссылки">
+      <a href="https://hooked.click" target="_blank" rel="noopener">hooked ai</a>
+      <a href="https://www.linkedin.com/in/alina-nagashtay-bb1079382/" target="_blank" rel="noopener">linkedin</a>
+      <a href="https://t.me/bmglll" target="_blank" rel="noopener">telegram</a>
+    </nav>
+  </header>
+
+  <p class="hi">привет, я</p>
+  <h1>Алина<br>Нагаштай<span class="cursor">_</span></h1>
+
+  <p class="bio">мне 18, из села Кордай. делаю <b>Hooked AI</b> — <span class="d">AI, который показывает, почему Reels не залетают, и даёт сильный хук.</span></p>
+
+  <section class="sec" style="margin-top:min(9vh,68px)">
+    <p class="sec-h">Проект</p>
+    <div class="list">
+      <a class="item" href="https://hooked.click" target="_blank" rel="noopener">
+        <span class="main">
+          <span class="name"><em>Hooked AI</em></span>
+          <span class="sub">AI-анализ хуков для Reels — оценивает хук и переписывает его</span>
+        </span>
+        <span class="try-btn">Попробовать →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="sec">
+    <p class="sec-h">Контакты</p>
+    <div class="list">
+      <a class="item" href="https://www.linkedin.com/in/alina-nagashtay-bb1079382/" target="_blank" rel="noopener">
+        <span class="main"><span class="name">LinkedIn</span></span>
+        <span class="tags"><span class="tag">/alina-nagashtay</span></span>
+        <span class="arw" aria-hidden="true">↗</span>
+      </a>
+      <a class="item" href="https://t.me/bmglll" target="_blank" rel="noopener">
+        <span class="main"><span class="name">Telegram</span></span>
+        <span class="tags"><span class="tag">@bmglll</span></span>
+        <span class="arw" aria-hidden="true">↗</span>
+      </a>
+      <a class="item" href="https://www.instagram.com/bmgllll/" target="_blank" rel="noopener">
+        <span class="main"><span class="name">Instagram</span></span>
+        <span class="tags"><span class="tag">@bmgllll</span></span>
+        <span class="arw" aria-hidden="true">↗</span>
+      </a>
+      <a class="item" href="mailto:anagashtay@gmail.com">
+        <span class="main"><span class="name">Почта</span></span>
+        <span class="tags"><span class="tag">anagashtay@gmail.com</span></span>
+        <span class="arw" aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <span>Казахстан · 2026</span>
+    <span><a href="https://hooked.click" target="_blank" rel="noopener">hooked.click ↗</a></span>
+  </footer>
+</main>
+</body>
+</html>
